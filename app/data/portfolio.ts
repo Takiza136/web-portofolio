@@ -30,7 +30,7 @@ export const PROFILE = {
     "Final-year IT student building clean web applications, practical developer tools, and applied machine learning systems.",
   email: "takizalongzuoya@gmail.com",
   github: "https://github.com/Takiza136",
-  linkedin: "https://linkedin.com",
+  linkedin: "https://www.linkedin.com/in/muhammad-taqiyuddin-dzaky-71716b246/",
   avatar: "/profile.jpg",
 };
 
