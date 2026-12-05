@@ -1,36 +1,70 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Taqiyuddin Dzaky — Web Portfolio
 
-## Getting Started
+Personal developer portfolio built with **Next.js 16**, **TypeScript**, **Tailwind CSS v4**, and **Matter.js**, featuring a clean monochrome layout accented with custom Notion-style ink illustrations.
 
-First, run the development server:
+[![Live Site](https://img.shields.io/badge/Live_Site-web--portofolio--indol.vercel.app-111111?style=flat-square&logo=vercel)](https://web-portofolio-indol.vercel.app)
+[![Next.js](https://img.shields.io/badge/Next.js-16-000000?style=flat-square&logo=nextdotjs)](https://nextjs.org)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org)
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+> **Live Demo:** **[https://web-portofolio-indol.vercel.app](https://web-portofolio-indol.vercel.app)**
+
+---
+
+## Highlights
+
+- **Clean Monochrome Aesthetic:** Pure white/black layout with `Inter` (`next/font/google`) and a persistent **Light / Dark mode** toggle.
+- **Custom Notion-Style Ink Sketches:** Bespoke monochrome SVG illustrations (3D cube `T` monogram, developer desk vignette, and per-project line-art headers) that automatically adapt to Light and Dark mode.
+- **Interactive Physics Skills Playground:** HiDPI-rendered `Matter.js` canvas where visitors can drag and toss technology blocks, complete with a dot-grid background and quick reset.
+- **Filterable Selected Work:** Curated showcase of live deployments and technical explorations with clean underline filter tabs.
+- **Single-File Content Management:** All profile info, projects, experience, and links live in [`app/data/portfolio.ts`](app/data/portfolio.ts).
+
+---
+
+## Tech Stack
+
+- **Framework:** Next.js 16 (App Router, Turbopack)
+- **Language:** TypeScript & React 19
+- **Styling:** Tailwind CSS v4
+- **Physics:** Matter.js
+- **Deployment:** Vercel
+
+---
+
+## Project Structure
+
+```text
+app/
+├── data/
+│   └── portfolio.ts           # Profile, skills, projects, experience, and links
+├── components/
+│   ├── Navbar.tsx             # Sticky navigation + Notion-style logo + theme toggle
+│   ├── HeroSection.tsx        # Intro + developer sketch snapshot card
+│   ├── SkillsCanvas.tsx       # Interactive HiDPI Matter.js skills playground
+│   ├── ProjectsGrid.tsx       # Curated project cards with filter tabs & sketch art
+│   ├── ExperienceSection.tsx  # Internship & work history
+│   ├── AboutSection.tsx       # Bio, core stack, and quick stats
+│   ├── ContactSection.tsx     # Direct email, GitHub, and LinkedIn links
+│   └── NotionSketches.tsx     # Monochrome hand-drawn SVG illustrations
+├── globals.css
+├── layout.tsx
+└── page.tsx
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Local Development
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm install
+npm run dev
+```
 
-## Learn More
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+# Lint check
+npm run lint
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+# Production build
+npm run build
+```
