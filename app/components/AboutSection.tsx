@@ -1,94 +1,62 @@
 "use client";
-
-const stats = [
-  { label: "Projects Completed", value: "12+" },
-  { label: "Technologies Used", value: "8+" },
-  { label: "Months of Internship", value: "3" },
-  { label: "GPA", value: "3.72" },
-];
+import { ABOUT } from "../data/portfolio";
+import { SketchLoop, SketchNotebookIcon } from "./NotionSketches";
 
 export default function AboutSection() {
   return (
-    <section id="about" className="w-full py-32 px-6 bg-white flex justify-center">
-      <div className="max-w-5xl w-full">
-        <p className="text-[13px] tracking-[0.3em] uppercase text-blue-800 mb-6 reveal font-medium">
-          About
-        </p>
+    <section id="about" className="mx-auto max-w-5xl px-6 py-18 border-t border-neutral-100 dark:border-neutral-900">
+      <div className="grid grid-cols-1 gap-12 md:grid-cols-12 items-start">
+        <div className="md:col-span-7 reveal">
+          <p className="inline-flex items-center gap-1.5 text-[12.5px] font-medium text-neutral-400 dark:text-neutral-500">
+            <SketchNotebookIcon className="h-4 w-4 text-neutral-400 dark:text-neutral-500" />
+            <span>About</span>
+          </p>
+          <h2 className="mt-1 text-[24px] sm:text-[28px] font-semibold tracking-[-0.025em] leading-snug text-neutral-950 dark:text-white">
+            {ABOUT.heading}
+          </h2>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-24 items-start">
-          {/* Bio text */}
-          <div className="space-y-10">
-            <h2
-              className="text-4xl font-light leading-tight text-slate-800 reveal"
-            >
-              Building digital solutions that prioritize <span className="text-slate-400">clarity and impact.</span>
-            </h2>
-            <div className="space-y-6 reveal">
-              <p className="text-base text-slate-500 leading-relaxed font-light">
-                Halo, saya JOKOWI. Saya adalah mantan presiden dengan pakai topeng orang susah, lalu saya masuk gorong2 untuk
-                memenangkan 2 periode
-              </p>
-              <p className="text-base text-slate-500 leading-relaxed font-light">
-                Fokus utama saya adalah membuiat utang negara numpuk, lalu saya membuat dinasti di pemerintahan
-                supaya anak saya tidak menjadi pengangguran karena keduanya tolol aslinya
-              </p>
-            </div>
-
-            {/* Current focus */}
-            <div className="pt-6 reveal">
-              <p className="text-[10px] tracking-[0.2em] text-slate-400 uppercase mb-5 font-medium">
-                Core Stack
-              </p>
-              <div className="flex flex-wrap gap-2.5">
-                {["System Design", "Docker", "Go Lang", "Cloud AWS", "PostgreSQL"].map(
-                  (item) => (
-                    <span
-                      key={item}
-                      className="text-[11px] px-4 py-2 rounded-lg border border-slate-100 text-slate-500 font-light"
-                    >
-                      {item}
-                    </span>
-                  )
-                )}
-              </div>
-            </div>
+          <div className="mt-5 space-y-4 text-[15px] leading-[1.75] text-neutral-600 dark:text-neutral-400">
+            {ABOUT.paragraphs.map((p, idx) => (
+              <p key={idx}>{p}</p>
+            ))}
           </div>
 
-          {/* Stats & Profile */}
-          <div className="reveal space-y-10">
-            {/* Profile card - Googley style */}
-            <div className="bg-slate-50/50 rounded-[2rem] p-10 border border-slate-100">
-              <div className="flex items-center gap-5 mb-8">
-                <div className="w-16 h-16 rounded-full bg-slate-100 overflow-hidden flex items-center justify-center border border-slate-200/50 relative">
-                  <img src="/profile.jpg" alt="Profile Foto" className="w-full h-full object-cover" />
-                </div>
-                <div>
-                  <p className="text-sm font-medium text-slate-800 tracking-tight">TAKIZA</p>
-                  <p className="text-[11px] text-slate-400 font-light">IT Student · Indonesia</p>
-                </div>
-              </div>
-              <p className="text-xs text-slate-400 leading-relaxed font-light italic">
-                &ldquo;Saya percaya teknologi harus membuat bla bla, HIDUP JOKOWI!!!!!.&rdquo;
-              </p>
-            </div>
-
-            {/* Stat grid */}
-            <div className="grid grid-cols-2 gap-6">
-              {stats.map((s) => (
-                <div
-                  key={s.label}
-                  className="border border-slate-100 rounded-2xl p-6 bg-white"
+          <div className="mt-7">
+            <p className="text-[12.5px] font-medium text-neutral-400 dark:text-neutral-500 mb-3">
+              Core Stack
+            </p>
+            <div className="flex flex-wrap gap-2">
+              {ABOUT.coreStack.map((item) => (
+                <span
+                  key={item}
+                  className="rounded-full bg-neutral-100 dark:bg-neutral-900 px-3 py-1 text-[12.5px] font-medium text-neutral-700 dark:text-neutral-300"
                 >
-                  <p
-                    className="text-3xl font-light text-slate-800 mb-2"
-                  >
-                    {s.value}
-                  </p>
-                  <p className="text-[10px] tracking-widest text-slate-400 uppercase font-light">{s.label}</p>
-                </div>
+                  {item}
+                </span>
               ))}
             </div>
           </div>
+        </div>
+
+        <div className="md:col-span-5 grid grid-cols-2 gap-3 reveal">
+          {ABOUT.stats.map((stat) => (
+            <div
+              key={stat.label}
+              className="rounded-2xl bg-neutral-50 dark:bg-neutral-900/70 p-5"
+            >
+              <p className="text-[12px] text-neutral-400 dark:text-neutral-500">{stat.label}</p>
+              <p className="mt-1.5 text-[16px] font-semibold tracking-[-0.02em] text-neutral-950 dark:text-white">
+                {stat.label === "GPA" ? (
+                  <span className="relative inline-block px-2 py-0.5">
+                    {stat.value}
+                    <SketchLoop className="pointer-events-none absolute -inset-x-2 -inset-y-1 h-[calc(100%+8px)] w-[calc(100%+16px)] text-neutral-800 dark:text-neutral-300" />
+                  </span>
+                ) : (
+                  stat.value
+                )}
+              </p>
+            </div>
+          ))}
         </div>
       </div>
     </section>

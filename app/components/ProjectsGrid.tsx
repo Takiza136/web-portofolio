@@ -1,110 +1,151 @@
 "use client";
 import { useState } from "react";
+import { PROJECTS } from "../data/portfolio";
+import {
+  SketchProjectDeslop,
+  SketchProjectLab,
+  SketchProjectPaddy,
+  SketchProjectVillage,
+  SketchWindowIcon,
+} from "./NotionSketches";
 
-const projects = [
-  {
-    id: 1,
-    title: "ANDROID TOOLKIT",
-    description: "A comprehensive utility suite for Android developers to streamline debugging and resource management.",
-    tech: "Android Studio",
-    tags: ["Kotlin", "Jetpack Compose", "Material Design"],
-    link: "#",
-  },
-  {
-    id: 2,
-    title: "WORKFLOW AUTOMATION (N8N)",
-    description: "Complex multi-stage automation workflows integrated with various APIs and custom webhooks.",
-    tech: "N8N",
-    tags: ["n8n", "Node.js", "API Integration"],
-    link: "#",
-  },
-  {
-    id: 3,
-    title: "BACKEND EXPLORATIONS (Laravel)",
-    description: "Scalable backend architectural patterns focusing on performance and security in PHP ecosytem.",
-    tech: "Laravel",
-    tags: ["PHP", "PostgreSQL", "Redis"],
-    link: "#",
-  },
-];
+function ProjectIllustration({ id }: { id: string }) {
+  const cls = "h-[68px] w-auto text-neutral-900 dark:text-neutral-100 transition-transform duration-300 group-hover:-translate-y-0.5";
+  switch (id) {
+    case "deslop-id":
+      return <SketchProjectDeslop className={cls} />;
+    case "skripsi-paddy":
+      return <SketchProjectPaddy className={cls} />;
+    case "web-desa":
+      return <SketchProjectVillage className={cls} />;
+    default:
+      return <SketchProjectLab className={cls} />;
+  }
+}
 
-const techColors: Record<string, string> = {
-  "Android Studio": "bg-green-50 text-green-700",
-  N8N: "bg-orange-50 text-orange-700",
-  Laravel: "bg-red-50 text-red-700",
-  "Case Study": "bg-blue-50 text-blue-700",
-};
+type FilterTab = "all" | "live" | "coursework";
 
 export default function ProjectsGrid() {
-  const [hovered, setHovered] = useState<number | null>(null);
+  const [filter, setFilter] = useState<FilterTab>("all");
+
+  const visibleProjects = PROJECTS.filter((p) => {
+    if (filter === "live") return Boolean(p.liveUrl);
+    if (filter === "coursework") return !p.liveUrl;
+    return true;
+  });
 
   return (
-    <section id="work" className="w-full py-24 px-8 bg-white flex justify-center border-t border-slate-50">
-      <div className="max-w-5xl w-full">
-        <p className="text-[13px] tracking-[0.3em] uppercase text-blue-800 mb-12 reveal font-medium">
-          Selected Work
-        </p>
+    <section id="work" className="mx-auto max-w-5xl px-6 py-18 border-t border-neutral-100 dark:border-neutral-900">
+      <div className="mb-8 flex flex-wrap items-end justify-between gap-4 border-b border-neutral-100 dark:border-neutral-900 pb-3 reveal">
+        <div>
+          <p className="text-[12.5px] font-medium text-neutral-400 dark:text-neutral-500">
+            Selected Work
+          </p>
+          <h2 className="mt-1 inline-flex items-center gap-2.5 text-[24px] sm:text-[28px] font-semibold tracking-[-0.025em] text-neutral-950 dark:text-white">
+            <span>Projects</span>
+            <SketchWindowIcon className="h-5 w-6 text-neutral-400 dark:text-neutral-500" />
+          </h2>
+        </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10">
-          {projects.map((project) => (
-            <div
-              key={project.id}
-              className="relative group border border-slate-800 rounded-3xl p-10 bg-slate-900 transition-all duration-700 cursor-pointer overflow-hidden"
-              onMouseEnter={() => setHovered(project.id)}
-              onMouseLeave={() => setHovered(null)}
-            >
-              {/* Subtle Ambient Light (Hover Effect) */}
-              <div className="absolute -top-24 -right-24 w-48 h-48 bg-blue-500/10 rounded-full blur-3xl group-hover:bg-blue-500/20 transition-all duration-700" />
-              
-              {/* Tech badge */}
-              <span
-                className="inline-block text-[9px] font-medium tracking-widest uppercase px-3 py-1 rounded-full mb-8 bg-slate-800 text-slate-400 border border-slate-700/50"
+        {/* Clean Mobbin underline filter tabs */}
+        <div className="flex items-center gap-5 text-[13.5px]">
+          {(
+            [
+              { id: "all", label: `All (${PROJECTS.length})` },
+              { id: "live", label: "Live Demos" },
+              { id: "coursework", label: "Explorations" },
+            ] as const
+          ).map((tab) => {
+            const active = filter === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => setFilter(tab.id)}
+                className={`relative pb-3 -mb-[13px] transition-colors cursor-pointer ${
+                  active
+                    ? "font-medium text-neutral-950 dark:text-white border-b-2 border-neutral-950 dark:border-white"
+                    : "text-neutral-400 dark:text-neutral-500 hover:text-neutral-700 dark:hover:text-neutral-300"
+                }`}
               >
-                {project.tech}
-              </span>
+                {tab.label}
+              </button>
+            );
+          })}
+        </div>
+      </div>
 
-              {/* Title */}
-              <h3 className="text-xl font-light text-white mb-4 leading-tight tracking-tight">
-                {project.title}
-              </h3>
+      <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+        {visibleProjects.map((project) => (
+          <article
+            key={project.id}
+            className="group flex flex-col justify-between overflow-hidden rounded-2xl border-[1.5px] border-neutral-200/90 dark:border-neutral-800 bg-white dark:bg-[#111111] transition-all duration-200 hover:-translate-y-0.5 hover:border-neutral-900/40 dark:hover:border-neutral-500 hover:shadow-[4px_4px_0_0_rgba(23,23,23,0.08)] dark:hover:shadow-[4px_4px_0_0_rgba(255,255,255,0.08)]"
+          >
+            {/* Notion-style monochrome sketch header strip */}
+            <div className="bg-sketch-dots flex items-center justify-center border-b border-neutral-100 dark:border-neutral-800/80 bg-neutral-50/70 dark:bg-neutral-900/50 py-5 px-6">
+              <ProjectIllustration id={project.id} />
+            </div>
 
-              {/* Description */}
-              <p className="text-sm text-slate-400 leading-relaxed mb-10 font-light opacity-80">
-                {project.description}
-              </p>
+            <div className="flex flex-1 flex-col justify-between p-6 sm:p-7">
+              <div>
+                <div className="flex items-center justify-between gap-2 text-[12px] text-neutral-400 dark:text-neutral-500">
+                  <span>{project.category}</span>
+                  <span>{project.year}</span>
+                </div>
 
-              {/* Tags */}
-              <div className="flex flex-wrap gap-2 mb-10">
-                {project.tags.map((tag) => (
-                  <span
-                    key={tag}
-                    className="text-[9px] text-slate-500 border border-slate-800 rounded-lg px-2 py-1 font-light"
-                  >
-                    {tag}
-                  </span>
-                ))}
-              </div>
+                <h3 className="mt-2.5 text-[18px] font-semibold tracking-[-0.02em] text-neutral-950 dark:text-white">
+                  {project.title}
+                </h3>
 
-              {/* Action Link */}
-              <div
-                className="pt-6 border-t border-slate-800/50 flex items-center justify-between"
-              >
-                <a
-                  href={project.link}
-                  className="flex items-center gap-2 text-[10px] font-light tracking-[0.2em] text-white opacity-60 group-hover:opacity-100 transition-opacity"
-                >
-                  VIEW CASE STUDY
-                  <span className="group-hover:translate-x-1 transition-transform">→</span>
-                </a>
-                <div className="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all duration-500">
-                   <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                      <path d="M7 17L17 7M17 7H7M17 7V17" />
-                   </svg>
+                <p className="mt-2 text-[14px] leading-[1.65] text-neutral-600 dark:text-neutral-400">
+                  {project.description}
+                </p>
+
+                <div className="mt-5 flex flex-wrap gap-1.5">
+                  {project.tags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="rounded-full bg-neutral-100 dark:bg-neutral-900 px-2.5 py-1 text-[11.5px] font-medium text-neutral-700 dark:text-neutral-300"
+                    >
+                      {tag}
+                    </span>
+                  ))}
                 </div>
               </div>
+
+              <div className="mt-6 flex items-center justify-between border-t border-neutral-100 dark:border-neutral-800 pt-4 text-[13px]">
+                {project.liveUrl || project.repoUrl ? (
+                  <div className="flex items-center gap-4">
+                    {project.liveUrl && (
+                      <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-medium text-neutral-950 dark:text-white hover:underline underline-offset-4"
+                      >
+                        Live demo ↗
+                      </a>
+                    )}
+                    {project.repoUrl && (
+                      <a
+                        href={project.repoUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-neutral-500 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white transition-colors"
+                      >
+                        Source code ↗
+                      </a>
+                    )}
+                  </div>
+                ) : (
+                  <span className="text-[12.5px] text-neutral-400 dark:text-neutral-500">
+                    {project.note || "Private build"}
+                  </span>
+                )}
+              </div>
             </div>
-          ))}
-        </div>
+          </article>
+        ))}
       </div>
     </section>
   );

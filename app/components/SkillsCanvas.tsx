@@ -1,221 +1,245 @@
 "use client";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import type Matter from "matter-js";
+import { SKILLS } from "../data/portfolio";
+import { SketchArrowDown } from "./NotionSketches";
 
-const SKILLS = [
-  { name: "Next.js", border: "#f5f5f5" }, // Faint Grey
-  { name: "React", border: "#e0f2fe" }, // Faint Blue
-  { name: "Tailwind CSS", border: "#e0f7fa" }, // Faint Cyan
-  { name: "Android Studio", border: "#dcfce7" }, // Faint Green
-  { name: "Laravel", border: "#fee2e2" }, // Faint Red
-  { name: "N8N", border: "#ede9fe" }, // Faint Purple
-  { name: "Oracle SQL", border: "#ffedd5" }, // Faint Orange
-  { name: "Cloud Computing", border: "#e0f2fe" }, // Faint Blue (Sky-100)
-  { name: "Database Design", border: "#ffedd5" }, // Faint Orange
-  { name: "Prototyping", border: "#fce7f3" }, // Faint Pink
-  { name: "Google Sheets", border: "#d1fae5" }, // Faint Green
-];
+interface SkillBody extends Matter.Body {
+  skillLabel: string;
+  pillW: number;
+  pillH: number;
+}
+
+const CANVAS_HEIGHT = 220;
+const PILL_HEIGHT = 40;
 
 export default function SkillsCanvas() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
-  const sceneRef = useRef<{
-    engine: import("matter-js").Engine;
-    render: import("matter-js").Render;
-    runner: import("matter-js").Runner;
-  } | null>(null);
+  const [resetKey, setResetKey] = useState(0);
 
   useEffect(() => {
-    let Matter: typeof import("matter-js");
-    let engine: import("matter-js").Engine;
-    let render: import("matter-js").Render;
-    let runner: import("matter-js").Runner;
-    let ground: import("matter-js").Body;
-    let leftWall: import("matter-js").Body;
-    let rightWall: import("matter-js").Body;
+    let cancelled = false;
+    let cleanupFn: (() => void) | null = null;
 
     const canvas = canvasRef.current;
-    if (!canvas) return;
+    const container = containerRef.current;
+    if (!canvas || !container) return;
 
     const init = async () => {
-      Matter = await import("matter-js");
+      const Matter = await import("matter-js");
+      if (cancelled) return;
+
       const { Engine, Render, Runner, Bodies, World, Mouse, MouseConstraint, Events } = Matter;
 
-      const container = containerRef.current;
-      if (!container) return;
-      
       const W = container.clientWidth;
-      const H = 360; 
+      const H = CANVAS_HEIGHT;
       if (W === 0) return;
 
-      canvas.width = W;
-      canvas.height = H;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = W * dpr;
+      canvas.height = H * dpr;
+      canvas.style.width = `${W}px`;
+      canvas.style.height = `${H}px`;
 
-      engine = Engine.create({ gravity: { x: 0, y: 0.8 } });
-      render = Render.create({
+      const getDarkMode = () => document.documentElement.classList.contains("dark");
+      let darkMode = getDarkMode();
+
+      const engine = Engine.create({ gravity: { x: 0, y: 1.0 } });
+      const render = Render.create({
         canvas,
         engine,
         options: {
           width: W,
           height: H,
+          pixelRatio: dpr,
           wireframes: false,
-          background: "#f8fafc", // Changed background
+          background: darkMode ? "#171717" : "#f5f5f5",
         },
       });
 
-      // Boundaries
-      ground = Bodies.rectangle(W / 2, H + 50, W + 100, 100, { isStatic: true });
-      leftWall = Bodies.rectangle(-50, H / 2, 100, H * 3, { isStatic: true });
-      rightWall = Bodies.rectangle(W + 50, H / 2, 100, H * 3, { isStatic: true });
+      const ground = Bodies.rectangle(W / 2, H + 40, W + 120, 80, {
+        isStatic: true,
+        render: { visible: false },
+      });
+      const leftWall = Bodies.rectangle(-40, H / 2, 80, H * 3, {
+        isStatic: true,
+        render: { visible: false },
+      });
+      const rightWall = Bodies.rectangle(W + 40, H / 2, 80, H * 3, {
+        isStatic: true,
+        render: { visible: false },
+      });
       World.add(engine.world, [ground, leftWall, rightWall]);
 
-      const bodies: any[] = [];
-
-      SKILLS.forEach((skill, i) => {
-        const ctx = canvas.getContext("2d");
-        let textW = 70;
-        if (ctx) {
-          ctx.font = "300 13px Inter, sans-serif";
-          textW = ctx.measureText(skill.name).width;
+      const measureCtx = canvas.getContext("2d");
+      const cols = Math.max(3, Math.floor(W / 150));
+      const bodies: SkillBody[] = SKILLS.map((skill, i) => {
+        let textW = 76;
+        if (measureCtx) {
+          measureCtx.font = "500 13.5px Inter, -apple-system, sans-serif";
+          textW = measureCtx.measureText(skill).width;
         }
-        
-        const pillW = textW + 40;
-        const pillH = 38;
-        const x = W / 2 + (Math.random() - 0.5) * (W * 0.8);
-        const y = -100 - i * 40; // Changed to make them more dense
 
-        const body = Bodies.rectangle(x, y, pillW, pillH, {
-          restitution: 0.5, 
-          friction: 0.2,
-          frictionAir: 0.02,
-          chamfer: { radius: pillH / 2 },
-          render: {
-            fillStyle: "rgba(255, 255, 255, 0.8)",
-            strokeStyle: skill.border,
-            lineWidth: 1,
-          },
-        });
-        
-        (body as any).label = skill.name;
-        (body as any).borderColor = skill.border;
-        bodies.push(body);
+        const pillW = Math.ceil(textW + 40);
+        const col = i % cols;
+        const row = Math.floor(i / cols);
+        const slotW = (W - 48) / cols;
+        const x = Math.max(
+          pillW / 2 + 12,
+          Math.min(W - pillW / 2 - 12, 24 + col * slotW + slotW / 2)
+        );
+        const y = 10 - row * 48;
+
+        const body = Bodies.rectangle(x, y, pillW, PILL_HEIGHT, {
+          restitution: 0.38,
+          friction: 0.25,
+          frictionAir: 0.015,
+          chamfer: { radius: PILL_HEIGHT / 2 },
+          render: { visible: false },
+        }) as SkillBody;
+
+        body.skillLabel = skill;
+        body.pillW = pillW;
+        body.pillH = PILL_HEIGHT;
+        return body;
       });
 
       World.add(engine.world, bodies);
 
       const mouse = Mouse.create(canvas);
+      mouse.pixelRatio = dpr;
+      const mouseWithWheel = mouse as unknown as {
+        element: HTMLElement;
+        mousewheel: EventListener;
+      };
+      mouseWithWheel.element.removeEventListener("wheel", mouseWithWheel.mousewheel);
+
       const mConstraint = MouseConstraint.create(engine, {
         mouse,
-        constraint: { 
-          stiffness: 0.15, 
-          render: { visible: false } 
+        constraint: {
+          stiffness: 0.18,
+          render: { visible: false },
         },
       });
       World.add(engine.world, mConstraint);
       render.mouse = mouse;
 
-      // Custom drawing for glassmorphism look
+      // Sync canvas background & pill colors when dark mode toggles
+      const themeObserver = new MutationObserver(() => {
+        darkMode = getDarkMode();
+        render.options.background = darkMode ? "#171717" : "#f5f5f5";
+      });
+      themeObserver.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ["class"],
+      });
+
       Events.on(render, "afterRender", () => {
         const ctx = render.context;
-        bodies.forEach((body) => {
-          const { x, y } = body.position;
-          const { angle } = body;
-          const { label, borderColor } = body;
+        ctx.save();
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-          const w = body.bounds.max.x - body.bounds.min.x;
-          const h = 38;
+        for (const body of bodies) {
+          const { x, y } = body.position;
+          const { angle, skillLabel, pillW, pillH } = body;
 
           ctx.save();
           ctx.translate(x, y);
           ctx.rotate(angle);
 
-          // Draw the Pill (Kapsul rounded-full)
+          // Subtle Notion-style ink offset shadow
           ctx.beginPath();
-          const pW = w - 4;
-          ctx.roundRect(-pW / 2, -h / 2, pW, h, h / 2);
-          
-          // Fill: White/80 (simulating backdrop-blur-md appearance)
-          ctx.fillStyle = "rgba(255, 255, 255, 0.85)";
+          ctx.roundRect(-pillW / 2 + 2, -pillH / 2 + 2.5, pillW, pillH, pillH / 2);
+          ctx.fillStyle = darkMode ? "rgba(255, 255, 255, 0.08)" : "rgba(23, 23, 23, 0.1)";
           ctx.fill();
-          
-          // Border: Pastel 
-          ctx.strokeStyle = borderColor;
-          ctx.lineWidth = 1.2;
+
+          // Crisp paper pill with ink outline
+          ctx.beginPath();
+          ctx.roundRect(-pillW / 2, -pillH / 2, pillW, pillH, pillH / 2);
+          ctx.fillStyle = darkMode ? "#1c1c1c" : "#ffffff";
+          ctx.fill();
+          ctx.strokeStyle = darkMode ? "#525252" : "#262626";
+          ctx.lineWidth = 1.4;
           ctx.stroke();
 
-          // Text Style: Slate-700 font tipis
-          ctx.font = "300 13px Inter, sans-serif";
-          ctx.fillStyle = "#334155";
+          ctx.font = "500 13.5px Inter, -apple-system, sans-serif";
+          ctx.fillStyle = darkMode ? "#f5f5f5" : "#171717";
           ctx.textAlign = "center";
           ctx.textBaseline = "middle";
-          ctx.fillText(label, 0, 1);
+          ctx.fillText(skillLabel, 0, 0.5);
 
           ctx.restore();
-        });
+        }
+
+        ctx.restore();
       });
 
-      runner = Runner.create();
+      const runner = Runner.create();
       Runner.run(runner, engine);
       Render.run(render);
-      sceneRef.current = { engine, render, runner };
-    };
 
-    let initialized = false;
-    const resizeObserver = new ResizeObserver((entries) => {
-      for (let entry of entries) {
-        if (entry.contentRect.width > 0) {
-          if (!initialized) {
-            initialized = true;
-            init();
-          } else if (Matter && engine && render) {
-            const newW = entry.contentRect.width;
-            const newH = 360;
-            canvas.width = newW;
-            canvas.height = newH;
+      const resizeObserver = new ResizeObserver((entries) => {
+        for (const entry of entries) {
+          const newW = Math.floor(entry.contentRect.width);
+          if (newW > 0 && newW !== render.options.width) {
+            canvas.width = newW * dpr;
+            canvas.height = H * dpr;
+            canvas.style.width = `${newW}px`;
+            canvas.style.height = `${H}px`;
             render.options.width = newW;
-            render.options.height = newH;
-            Matter.Body.setPosition(ground, { x: newW / 2, y: newH + 50 });
-            Matter.Body.setPosition(rightWall, { x: newW + 50, y: newH / 2 });
+            render.options.height = H;
+            Matter.Body.setPosition(ground, { x: newW / 2, y: H + 40 });
+            Matter.Body.setPosition(rightWall, { x: newW + 40, y: H / 2 });
           }
         }
-      }
-    });
+      });
+      resizeObserver.observe(container);
 
-    if (containerRef.current) resizeObserver.observe(containerRef.current);
+      cleanupFn = () => {
+        themeObserver.disconnect();
+        resizeObserver.disconnect();
+        Render.stop(render);
+        Runner.stop(runner);
+        World.clear(engine.world, false);
+        Engine.clear(engine);
+      };
+    };
+
+    init();
 
     return () => {
-      resizeObserver.disconnect();
-      if (sceneRef.current) {
-        const { render, runner } = sceneRef.current;
-        import("matter-js").then(({ Render, Runner }) => {
-          Render.stop(render);
-          Runner.stop(runner);
-          if (render.canvas) render.canvas.remove();
-        });
-      }
+      cancelled = true;
+      if (cleanupFn) cleanupFn();
     };
-  }, []);
+  }, [resetKey]);
 
   return (
-    <section className="w-full flex justify-center py-24 bg-white scroll-mt-24">
-      <div className="max-w-5xl w-full px-8 flex flex-col items-center">
-        <div className="text-center mb-10">
-          <p className="text-[10px] tracking-[0.4em] uppercase text-slate-400 mb-6 font-light">Things I Work With</p>
-          <div className="flex flex-col gap-2">
-            <p className="text-sm text-slate-400 italic font-light opacity-80">*Drag and throw the blocks!*</p>
-          </div>
-        </div>
-        
-        <div 
-          ref={containerRef}
-          className="relative w-full rounded-[2.5rem] overflow-hidden bg-[#f8fafc] border border-slate-100 shadow-sm"
-          style={{ height: 360 }}
+    <section className="mx-auto max-w-5xl px-6 pb-16">
+      <div className="mb-3 flex items-center justify-between text-[12.5px] text-neutral-400 dark:text-neutral-500">
+        <span className="inline-flex items-center gap-1.5">
+          <span>Tools & technologies — drag and toss the blocks</span>
+          <SketchArrowDown className="h-4 w-6 text-neutral-400 dark:text-neutral-500 translate-y-0.5" />
+        </span>
+        <button
+          type="button"
+          onClick={() => setResetKey((k) => k + 1)}
+          className="rounded-full px-2.5 py-0.5 text-neutral-500 dark:text-neutral-400 hover:bg-neutral-100 dark:hover:bg-neutral-900 hover:text-neutral-950 dark:hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400 transition-colors cursor-pointer"
         >
-          <canvas ref={canvasRef} className="block w-full h-full cursor-grab active:cursor-grabbing" />
-          
-          <div className="absolute bottom-6 left-1/2 -translate-x-1/2 pointer-events-none opacity-20">
-             <span className="text-[8px] text-slate-400 uppercase tracking-[0.5em] font-light italic">Interactive Playground</span>
-          </div>
-        </div>
+          Reset
+        </button>
+      </div>
+
+      <div
+        ref={containerRef}
+        className="relative w-full overflow-hidden rounded-2xl border-[1.5px] border-neutral-200/90 dark:border-neutral-800 bg-neutral-100/70 dark:bg-neutral-900"
+        style={{ height: CANVAS_HEIGHT }}
+      >
+        <div className="pointer-events-none absolute inset-0 bg-sketch-dots opacity-80 z-10" />
+        <canvas
+          ref={canvasRef}
+          className="relative block h-full w-full cursor-grab active:cursor-grabbing"
+        />
       </div>
     </section>
   );
