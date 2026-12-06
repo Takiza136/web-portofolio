@@ -1,21 +1,8 @@
 import type { Metadata } from "next";
-import { Caveat, Inter } from "next/font/google";
+import "@fontsource-variable/inter";
+import "@fontsource-variable/caveat";
 import { PROFILE, SITE_URL } from "./data/portfolio";
 import "./globals.css";
-
-const inter = Inter({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-inter",
-  display: "swap",
-});
-
-const caveat = Caveat({
-  subsets: ["latin"],
-  weight: ["500", "600"],
-  variable: "--font-sketch",
-  display: "swap",
-});
 
 const siteTitle = `${PROFILE.name} — Software Developer`;
 const siteDescription =
@@ -123,7 +110,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${caveat.variable}`} suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         <script
