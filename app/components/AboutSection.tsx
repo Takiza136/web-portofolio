@@ -1,29 +1,36 @@
 "use client";
-import { ABOUT } from "../data/portfolio";
+import { useLanguage } from "../context/LanguageContext";
+import { ABOUT, UI_COPY, t } from "../data/portfolio";
 import { SketchLoop, SketchNotebookIcon } from "./NotionSketches";
 
 export default function AboutSection() {
+  const { lang } = useLanguage();
+
   return (
-    <section id="about" className="mx-auto max-w-5xl px-6 py-18 border-t border-neutral-100 dark:border-neutral-900">
+    <section
+      id="about"
+      data-nav-id="about"
+      className="mx-auto max-w-5xl px-6 py-18 border-t border-neutral-100 dark:border-neutral-900"
+    >
       <div className="grid grid-cols-1 gap-12 md:grid-cols-12 items-start">
         <div className="md:col-span-7 reveal">
           <p className="inline-flex items-center gap-1.5 text-[12.5px] font-medium text-neutral-400 dark:text-neutral-500">
             <SketchNotebookIcon className="h-4 w-4 text-neutral-400 dark:text-neutral-500" />
-            <span>About</span>
+            <span>{t(UI_COPY.about.eyebrow, lang)}</span>
           </p>
           <h2 className="mt-1 text-[24px] sm:text-[28px] font-semibold tracking-[-0.025em] leading-snug text-neutral-950 dark:text-white">
-            {ABOUT.heading}
+            {t(ABOUT.heading, lang)}
           </h2>
 
           <div className="mt-5 space-y-4 text-[15px] leading-[1.75] text-neutral-600 dark:text-neutral-400">
-            {ABOUT.paragraphs.map((p, idx) => (
+            {ABOUT.paragraphs[lang].map((p, idx) => (
               <p key={idx}>{p}</p>
             ))}
           </div>
 
           <div className="mt-7">
             <p className="text-[12.5px] font-medium text-neutral-400 dark:text-neutral-500 mb-3">
-              Core Stack
+              {t(UI_COPY.about.coreStack, lang)}
             </p>
             <div className="flex flex-wrap gap-2">
               {ABOUT.coreStack.map((item) => (
@@ -41,18 +48,20 @@ export default function AboutSection() {
         <div className="md:col-span-5 grid grid-cols-2 gap-3 reveal">
           {ABOUT.stats.map((stat) => (
             <div
-              key={stat.label}
-              className="rounded-2xl bg-neutral-50 dark:bg-neutral-900/70 p-5"
+              key={stat.label.en}
+              className="rounded-2xl border border-neutral-100 dark:border-neutral-800/80 bg-neutral-50/70 dark:bg-neutral-900/70 p-5"
             >
-              <p className="text-[12px] text-neutral-400 dark:text-neutral-500">{stat.label}</p>
+              <p className="text-[12px] text-neutral-400 dark:text-neutral-500">
+                {t(stat.label, lang)}
+              </p>
               <p className="mt-1.5 text-[16px] font-semibold tracking-[-0.02em] text-neutral-950 dark:text-white">
-                {stat.label === "GPA" ? (
+                {stat.label.en === "GPA" ? (
                   <span className="relative inline-block px-2 py-0.5">
-                    {stat.value}
+                    {t(stat.value, lang)}
                     <SketchLoop className="pointer-events-none absolute -inset-x-2 -inset-y-1 h-[calc(100%+8px)] w-[calc(100%+16px)] text-neutral-800 dark:text-neutral-300" />
                   </span>
                 ) : (
-                  stat.value
+                  t(stat.value, lang)
                 )}
               </p>
             </div>

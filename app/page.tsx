@@ -1,6 +1,9 @@
 "use client";
 import { useEffect } from "react";
+import { LanguageProvider } from "./context/LanguageContext";
 import Navbar from "./components/Navbar";
+import IntroReveal from "./components/IntroReveal";
+import ScrollChrome from "./components/ScrollChrome";
 import HeroSection from "./components/HeroSection";
 import SkillsCanvas from "./components/SkillsCanvas";
 import ProjectsGrid from "./components/ProjectsGrid";
@@ -39,46 +42,50 @@ export default function Home() {
   }, []);
 
   return (
-    <main className="min-h-screen bg-white text-neutral-950 dark:bg-[#0A0A0A] dark:text-neutral-100">
-      <Navbar />
-      <HeroSection />
-      <SkillsCanvas />
-      <ProjectsGrid />
-      <ExperienceSection />
-      <AboutSection />
-      <ContactSection />
+    <LanguageProvider>
+      <main className="min-h-screen bg-white text-neutral-950 dark:bg-[#0A0A0A] dark:text-neutral-100">
+        <IntroReveal />
+        <ScrollChrome />
+        <Navbar />
+        <HeroSection />
+        <SkillsCanvas />
+        <ProjectsGrid />
+        <ExperienceSection />
+        <AboutSection />
+        <ContactSection />
 
-      <footer className="border-t border-neutral-100 dark:border-neutral-900">
-        <div className="mx-auto flex max-w-5xl flex-col items-center justify-between gap-4 px-6 py-8 sm:flex-row">
-          <p className="text-[12.5px] text-neutral-400 dark:text-neutral-500">
-            © 2026 {PROFILE.name}
-          </p>
-          <div className="flex items-center gap-6 text-[12.5px] text-neutral-400 dark:text-neutral-500">
-            <a
-              href={PROFILE.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-neutral-950 dark:hover:text-white transition-colors"
-            >
-              GitHub
-            </a>
-            <a
-              href={PROFILE.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-neutral-950 dark:hover:text-white transition-colors"
-            >
-              LinkedIn
-            </a>
-            <a
-              href={`mailto:${PROFILE.email}`}
-              className="hover:text-neutral-950 dark:hover:text-white transition-colors"
-            >
-              Email
-            </a>
+        <footer className="border-t border-neutral-100 dark:border-neutral-900">
+          <div className="mx-auto flex max-w-5xl flex-col items-center justify-between gap-4 px-6 py-8 sm:flex-row">
+            <p className="text-[12.5px] text-neutral-400 dark:text-neutral-500">
+              © 2026 {PROFILE.name}
+            </p>
+            <div className="flex items-center gap-6 text-[12.5px] text-neutral-400 dark:text-neutral-500">
+              <a
+                href={PROFILE.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-neutral-950 dark:hover:text-white transition-colors"
+              >
+                GitHub
+              </a>
+              <a
+                href={PROFILE.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-neutral-950 dark:hover:text-white transition-colors"
+              >
+                LinkedIn
+              </a>
+              <a
+                href={`mailto:${PROFILE.email}`}
+                className="hover:text-neutral-950 dark:hover:text-white transition-colors"
+              >
+                Email
+              </a>
+            </div>
           </div>
-        </div>
-      </footer>
-    </main>
+        </footer>
+      </main>
+    </LanguageProvider>
   );
 }

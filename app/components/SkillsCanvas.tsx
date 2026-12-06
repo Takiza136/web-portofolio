@@ -1,7 +1,8 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import type Matter from "matter-js";
-import { SKILLS } from "../data/portfolio";
+import { useLanguage } from "../context/LanguageContext";
+import { SKILLS, UI_COPY, t } from "../data/portfolio";
 import { SketchArrowDown } from "./NotionSketches";
 
 interface SkillBody extends Matter.Body {
@@ -14,6 +15,7 @@ const CANVAS_HEIGHT = 220;
 const PILL_HEIGHT = 40;
 
 export default function SkillsCanvas() {
+  const { lang } = useLanguage();
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const [resetKey, setResetKey] = useState(0);
@@ -218,7 +220,7 @@ export default function SkillsCanvas() {
     <section className="mx-auto max-w-5xl px-6 pb-16">
       <div className="mb-3 flex items-center justify-between text-[12.5px] text-neutral-400 dark:text-neutral-500">
         <span className="inline-flex items-center gap-1.5">
-          <span>Tools & technologies — drag and toss the blocks</span>
+          <span>{t(UI_COPY.skills.hint, lang)}</span>
           <SketchArrowDown className="h-4 w-6 text-neutral-400 dark:text-neutral-500 translate-y-0.5" />
         </span>
         <button
@@ -226,7 +228,7 @@ export default function SkillsCanvas() {
           onClick={() => setResetKey((k) => k + 1)}
           className="rounded-full px-2.5 py-0.5 text-neutral-500 dark:text-neutral-400 hover:bg-neutral-100 dark:hover:bg-neutral-900 hover:text-neutral-950 dark:hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400 transition-colors cursor-pointer"
         >
-          Reset
+          {t(UI_COPY.skills.reset, lang)}
         </button>
       </div>
 

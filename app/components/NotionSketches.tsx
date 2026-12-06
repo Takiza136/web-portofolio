@@ -5,42 +5,44 @@ interface SketchProps {
 }
 
 /**
- * Iconic Notion-inspired 3D isometric hand-drawn cube monogram with bold "T"
+ * Original monogram mark for Takiza inspired by the Japanese kanji 国 (Kuni):
+ * A slender hand-sketched enclosure (囗) framing a refined non-bold "T".
  */
-export function NotionCubeLogo({ className = "" }: SketchProps) {
+export function TakizaLogo({ className = "" }: SketchProps) {
   return (
-    <svg aria-hidden="true" viewBox="0 0 36 36" fill="none" className={className}>
-      {/* Top 3D face */}
+    <svg aria-hidden="true" viewBox="0 0 32 32" fill="none" className={className}>
+      {/* Outer kunigamae-style sketched square enclosure (囗) with subtle kanji feet */}
       <path
-        d="M5 9.5L12.5 5.2L30.5 6.8L23.5 11.2L5 9.5Z"
+        d="M5.5 5.8 C5.3 13 5.4 20 5.6 27.2"
         stroke="currentColor"
-        strokeWidth="1.8"
-        strokeLinejoin="round"
-        className="fill-white dark:fill-[#141414]"
+        strokeWidth="1.75"
+        strokeLinecap="round"
       />
-      {/* Left narrow side face (solid ink accent like Notion) */}
       <path
-        d="M5 9.5L8.2 27.5L11.5 31L8.8 11.2L5 9.5Z"
-        fill="currentColor"
+        d="M5.5 6.4 C12.5 5.8 19.5 5.7 26.2 6.2 C26.4 13.2 26.3 20.2 26.1 27.2"
         stroke="currentColor"
-        strokeWidth="1.4"
-        strokeLinejoin="round"
-      />
-      {/* Main front face */}
-      <path
-        d="M8.8 11.2L30.5 9.2L29.5 29.2L11.5 31L8.8 11.2Z"
-        stroke="currentColor"
-        strokeWidth="1.9"
-        strokeLinejoin="round"
-        className="fill-white dark:fill-[#141414]"
-      />
-      {/* Bold hand-drawn T inside cube */}
-      <path
-        d="M14.2 15.6L25.4 14.7M19.8 15.2L19.6 25.8M17.2 26L22.2 25.6"
-        stroke="currentColor"
-        strokeWidth="2.3"
+        strokeWidth="1.75"
         strokeLinecap="round"
         strokeLinejoin="round"
+      />
+      <path
+        d="M5.6 25.4 C12.5 25.8 19.5 25.7 26.1 25.3"
+        stroke="currentColor"
+        strokeWidth="1.75"
+        strokeLinecap="round"
+      />
+      {/* Slender, non-bold inner T */}
+      <path
+        d="M10.4 11.8 C14 11.4 18 11.4 21.6 11.7"
+        stroke="currentColor"
+        strokeWidth="1.7"
+        strokeLinecap="round"
+      />
+      <path
+        d="M16 11.6 C15.9 15.2 15.9 18.8 16 21.8"
+        stroke="currentColor"
+        strokeWidth="1.7"
+        strokeLinecap="round"
       />
     </svg>
   );
@@ -158,15 +160,40 @@ export function SketchDeveloperScene({ className = "" }: SketchProps) {
           strokeLinejoin="round"
           className="fill-white dark:fill-[#141414]"
         />
-        {/* Solid ink emblem on laptop lid */}
-        <rect x="157" y="102" width="16" height="16" rx="3" fill="currentColor" />
-        <path
-          d="M161.5 107.5H168.5M165 107.5V113.5"
-          stroke="white"
-          strokeWidth="1.7"
-          strokeLinecap="round"
-          className="dark:stroke-[#141414]"
-        />
+        {/* Takiza kunigamae-T emblem on laptop lid */}
+        <g transform="translate(154, 99) scale(0.6875)">
+          <path
+            d="M5.5 5.8 C5.3 13 5.4 20 5.6 27.2"
+            stroke="currentColor"
+            strokeWidth="2.1"
+            strokeLinecap="round"
+          />
+          <path
+            d="M5.5 6.4 C12.5 5.8 19.5 5.7 26.2 6.2 C26.4 13.2 26.3 20.2 26.1 27.2"
+            stroke="currentColor"
+            strokeWidth="2.1"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M5.6 25.4 C12.5 25.8 19.5 25.7 26.1 25.3"
+            stroke="currentColor"
+            strokeWidth="2.1"
+            strokeLinecap="round"
+          />
+          <path
+            d="M10.4 11.8 C14 11.4 18 11.4 21.6 11.7"
+            stroke="currentColor"
+            strokeWidth="2.0"
+            strokeLinecap="round"
+          />
+          <path
+            d="M16 11.6 C15.9 15.2 15.9 18.8 16 21.8"
+            stroke="currentColor"
+            strokeWidth="2.0"
+            strokeLinecap="round"
+          />
+        </g>
         {/* Laptop base */}
         <path
           d="M98 134H232L236 140H94L98 134Z"
