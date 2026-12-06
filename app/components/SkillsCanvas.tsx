@@ -234,7 +234,7 @@ export default function SkillsCanvas() {
 
       <div
         ref={containerRef}
-        className="relative w-full overflow-hidden rounded-2xl border-[1.5px] border-neutral-200/90 dark:border-neutral-800 bg-neutral-100/70 dark:bg-neutral-900"
+        className="relative w-full overflow-hidden rounded-2xl border-2 border-neutral-900/80 dark:border-neutral-300/80 bg-neutral-100/70 dark:bg-neutral-900 shadow-[4px_4px_0_0_rgba(23,23,23,0.08)] dark:shadow-[4px_4px_0_0_rgba(255,255,255,0.08)]"
         style={{ height: CANVAS_HEIGHT }}
       >
         <div className="pointer-events-none absolute inset-0 bg-sketch-dots opacity-80 z-10" />
