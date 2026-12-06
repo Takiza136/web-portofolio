@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 import { useLanguage } from "../context/LanguageContext";
 import { PROJECTS, UI_COPY, t, type ProjectItem } from "../data/portfolio";
 import {
@@ -99,10 +99,14 @@ export default function ProjectsGrid() {
       </div>
 
       <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-        {visibleProjects.map((project) => (
-          <article
+        {visibleProjects.map((project, idx) => (
+          <div
             key={project.id}
-            className="group flex flex-col justify-between overflow-hidden rounded-2xl border-[1.5px] border-neutral-200/90 dark:border-neutral-800 bg-white dark:bg-[#111111] transition-all duration-200 hover:-translate-y-0.5 hover:border-neutral-900/40 dark:hover:border-neutral-500 hover:shadow-[4px_4px_0_0_rgba(23,23,23,0.08)] dark:hover:shadow-[4px_4px_0_0_rgba(255,255,255,0.08)]"
+            className="reveal h-full"
+            style={{ "--reveal-delay": `${(idx % 2) * 110}ms` } as CSSProperties}
+          >
+          <article
+            className="group flex h-full flex-col justify-between overflow-hidden rounded-2xl border-[1.5px] border-neutral-200/90 dark:border-neutral-800 bg-white dark:bg-[#111111] transition-all duration-200 hover:-translate-y-0.5 hover:border-neutral-900/40 dark:hover:border-neutral-500 hover:shadow-[4px_4px_0_0_rgba(23,23,23,0.08)] dark:hover:shadow-[4px_4px_0_0_rgba(255,255,255,0.08)]"
           >
             {/* Notion-style monochrome sketch header strip */}
             <button
@@ -182,6 +186,7 @@ export default function ProjectsGrid() {
               </div>
             </div>
           </article>
+          </div>
         ))}
       </div>
 

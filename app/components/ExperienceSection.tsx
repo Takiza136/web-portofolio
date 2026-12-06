@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 import { useLanguage } from "../context/LanguageContext";
 import { TIMELINE, UI_COPY, t } from "../data/portfolio";
 import { SketchBriefcaseIcon } from "./NotionSketches";
@@ -56,43 +56,46 @@ export default function ExperienceSection() {
         </div>
       </div>
 
-      <div className="divide-y divide-neutral-100 dark:divide-neutral-900">
-        {items.map((item) => (
+      <div className="space-y-4">
+        {items.map((item, idx) => (
           <div
             key={item.id}
-            className="grid grid-cols-1 gap-4 py-8 md:grid-cols-12 md:gap-8"
+            className="reveal"
+            style={{ "--reveal-delay": `${idx * 110}ms` } as CSSProperties}
           >
-            <div className="md:col-span-4">
-              <p className="text-[13px] text-neutral-400 dark:text-neutral-500">
-                {t(item.period, lang)}
-              </p>
-              <h3 className="mt-1 text-[16px] font-semibold text-neutral-950 dark:text-white">
-                {item.organization}
-              </h3>
-              <div className="mt-1.5 flex flex-wrap items-center gap-2 text-[12.5px] text-neutral-500 dark:text-neutral-400">
-                <span className="rounded-full bg-neutral-100 dark:bg-neutral-900 px-2.5 py-0.5 text-[11.5px] font-medium text-neutral-700 dark:text-neutral-300">
-                  {t(item.badge, lang)}
-                </span>
-                <span>{item.location}</span>
+            <article className="group grid grid-cols-1 gap-5 rounded-2xl border-[1.5px] border-neutral-200/90 dark:border-neutral-800 bg-white dark:bg-[#111111] p-6 sm:p-7 md:grid-cols-12 md:gap-8 transition-all duration-200 hover:-translate-y-0.5 hover:border-neutral-900/40 dark:hover:border-neutral-500 hover:shadow-[4px_4px_0_0_rgba(23,23,23,0.08)] dark:hover:shadow-[4px_4px_0_0_rgba(255,255,255,0.08)]">
+              <div className="md:col-span-4">
+                <p className="text-[13px] text-neutral-400 dark:text-neutral-500">
+                  {t(item.period, lang)}
+                </p>
+                <h3 className="mt-1 text-[16px] font-semibold text-neutral-950 dark:text-white">
+                  {item.organization}
+                </h3>
+                <div className="mt-2 flex flex-wrap items-center gap-2 text-[12.5px] text-neutral-500 dark:text-neutral-400">
+                  <span className="rounded-full bg-neutral-100 dark:bg-neutral-900 px-2.5 py-0.5 text-[11.5px] font-medium text-neutral-700 dark:text-neutral-300">
+                    {t(item.badge, lang)}
+                  </span>
+                  <span>{item.location}</span>
+                </div>
               </div>
-            </div>
 
-            <div className="md:col-span-8">
-              <h4 className="text-[15.5px] font-medium text-neutral-950 dark:text-white">
-                {t(item.role, lang)}
-              </h4>
-              <p className="mt-2 text-[14.5px] leading-[1.7] text-neutral-600 dark:text-neutral-400 max-w-2xl">
-                {t(item.summary, lang)}
-              </p>
-              <ul className="mt-3.5 space-y-1.5 text-[13.5px] leading-[1.65] text-neutral-600 dark:text-neutral-400 max-w-2xl">
-                {item.bullets[lang].map((bullet, idx) => (
-                  <li key={idx} className="flex gap-2.5">
-                    <span className="mt-[9px] h-1 w-1 shrink-0 rounded-full bg-neutral-400 dark:bg-neutral-500" />
-                    <span>{bullet}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
+              <div className="md:col-span-8">
+                <h4 className="text-[15.5px] font-medium text-neutral-950 dark:text-white">
+                  {t(item.role, lang)}
+                </h4>
+                <p className="mt-2 text-[14.5px] leading-[1.7] text-neutral-600 dark:text-neutral-400 max-w-2xl">
+                  {t(item.summary, lang)}
+                </p>
+                <ul className="mt-3.5 space-y-1.5 text-[13.5px] leading-[1.65] text-neutral-600 dark:text-neutral-400 max-w-2xl">
+                  {item.bullets[lang].map((bullet, bulletIdx) => (
+                    <li key={bulletIdx} className="flex gap-2.5">
+                      <span className="mt-[9px] h-1 w-1 shrink-0 rounded-full bg-neutral-400 dark:bg-neutral-500" />
+                      <span>{bullet}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </article>
           </div>
         ))}
       </div>

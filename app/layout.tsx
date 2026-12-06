@@ -6,7 +6,7 @@ import "./globals.css";
 
 const siteTitle = `${PROFILE.name} — Software Developer`;
 const siteDescription =
-  "Portfolio of Taqiyuddin Dzaky (Takiza) — final-year Information Technology student and software developer in Pekanbaru, Indonesia building clean web apps, AI developer tools, and applied ML systems.";
+  "Portfolio of Taqiyuddin Dzaky (Takiza) — final-year Information Systems student at Universitas Riau and software developer building clean web apps, AI developer tools, and applied ML systems.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -24,6 +24,8 @@ export const metadata: Metadata = {
     "TypeScript",
     "React",
     "Machine Learning",
+    "Information Systems",
+    "Sistem Informasi",
     "Pekanbaru",
     "Universitas Riau",
     "Portfolio",

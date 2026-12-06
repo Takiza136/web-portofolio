@@ -158,8 +158,8 @@ export default function OpenGraphImage() {
               color: "#525252",
             }}
           >
-            Final-year IT student at Universitas Riau · Former Intern at PT
-            Telkom Indonesia
+            Final-year Information Systems student at Universitas Riau ·
+            Government Support Intern at PT Telkom Indonesia
           </div>
         </div>
 

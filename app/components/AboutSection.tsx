@@ -1,4 +1,5 @@
 "use client";
+import type { CSSProperties } from "react";
 import { useLanguage } from "../context/LanguageContext";
 import { ABOUT, UI_COPY, t } from "../data/portfolio";
 import { SketchLoop, SketchNotebookIcon } from "./NotionSketches";
@@ -45,25 +46,28 @@ export default function AboutSection() {
           </div>
         </div>
 
-        <div className="md:col-span-5 grid grid-cols-2 gap-3 reveal">
-          {ABOUT.stats.map((stat) => (
+        <div className="md:col-span-5 grid grid-cols-2 gap-3.5">
+          {ABOUT.stats.map((stat, idx) => (
             <div
               key={stat.label.en}
-              className="rounded-2xl border border-neutral-100 dark:border-neutral-800/80 bg-neutral-50/70 dark:bg-neutral-900/70 p-5"
+              className="reveal h-full"
+              style={{ "--reveal-delay": `${idx * 85}ms` } as CSSProperties}
             >
-              <p className="text-[12px] text-neutral-400 dark:text-neutral-500">
-                {t(stat.label, lang)}
-              </p>
-              <p className="mt-1.5 text-[16px] font-semibold tracking-[-0.02em] text-neutral-950 dark:text-white">
-                {stat.label.en === "GPA" ? (
-                  <span className="relative inline-block px-2 py-0.5">
-                    {t(stat.value, lang)}
-                    <SketchLoop className="pointer-events-none absolute -inset-x-2 -inset-y-1 h-[calc(100%+8px)] w-[calc(100%+16px)] text-neutral-800 dark:text-neutral-300" />
-                  </span>
-                ) : (
-                  t(stat.value, lang)
-                )}
-              </p>
+              <div className="h-full rounded-2xl border-[1.5px] border-neutral-200/90 dark:border-neutral-800 bg-white dark:bg-[#111111] p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-neutral-900/40 dark:hover:border-neutral-500 hover:shadow-[4px_4px_0_0_rgba(23,23,23,0.08)] dark:hover:shadow-[4px_4px_0_0_rgba(255,255,255,0.08)]">
+                <p className="text-[12px] text-neutral-400 dark:text-neutral-500">
+                  {t(stat.label, lang)}
+                </p>
+                <p className="mt-1.5 text-[16px] font-semibold tracking-[-0.02em] text-neutral-950 dark:text-white">
+                  {stat.label.en === "GPA" ? (
+                    <span className="relative inline-block px-2 py-0.5">
+                      {t(stat.value, lang)}
+                      <SketchLoop className="pointer-events-none absolute -inset-x-2 -inset-y-1 h-[calc(100%+8px)] w-[calc(100%+16px)] text-neutral-800 dark:text-neutral-300" />
+                    </span>
+                  ) : (
+                    t(stat.value, lang)
+                  )}
+                </p>
+              </div>
             </div>
           ))}
         </div>

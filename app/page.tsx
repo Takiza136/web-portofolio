@@ -14,6 +14,7 @@ import { PROFILE } from "./data/portfolio";
 
 export default function Home() {
   useEffect(() => {
+    const observed = new WeakSet<Element>();
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -23,21 +24,27 @@ export default function Home() {
           }
         });
       },
-      { threshold: 0.08, rootMargin: "40px" }
+      { threshold: 0.12, rootMargin: "0px 0px -56px 0px" }
     );
 
-    const elements = document.querySelectorAll(".reveal");
-    elements.forEach((el) => observer.observe(el));
-
-    const fallbackTimeout = setTimeout(() => {
+    const observeAll = () => {
       document.querySelectorAll(".reveal:not(.visible)").forEach((el) => {
-        el.classList.add("visible");
+        if (!observed.has(el)) {
+          observed.add(el);
+          observer.observe(el);
+        }
       });
-    }, 800);
+    };
+
+    observeAll();
+
+    // Also observe elements mounted dynamically when switching project/experience filter tabs
+    const mutationObserver = new MutationObserver(() => observeAll());
+    mutationObserver.observe(document.body, { childList: true, subtree: true });
 
     return () => {
       observer.disconnect();
-      clearTimeout(fallbackTimeout);
+      mutationObserver.disconnect();
     };
   }, []);
 

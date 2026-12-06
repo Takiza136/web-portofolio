@@ -44,8 +44,8 @@ export const PROFILE = {
   name: "Taqiyuddin Dzaky",
   handle: "Takiza",
   role: {
-    en: "Software Developer & IT Student",
-    id: "Software Developer & Mahasiswa TI",
+    en: "Software Developer & Information Systems Student",
+    id: "Software Developer & Mahasiswa Sistem Informasi",
   },
   location: "Pekanbaru, Indonesia",
   availability: {
@@ -65,8 +65,8 @@ export const PROFILE = {
     id: ", developer tools AI, dan sistem machine learning.",
   },
   tagline: {
-    en: "Final-year Information Technology student in Pekanbaru focused on fast, maintainable web software—from zero-dependency developer CLIs to full-stack apps and deep learning pipelines.",
-    id: "Mahasiswa tingkat akhir Teknik Informatika di Pekanbaru yang fokus membangun perangkat lunak web cepat dan rapi—dari CLI developer tanpa dependency hingga aplikasi full-stack dan pipeline deep learning.",
+    en: "Final-year Information Systems student at Universitas Riau focused on fast, maintainable web software—from zero-dependency developer CLIs to full-stack apps and deep learning pipelines.",
+    id: "Mahasiswa tingkat akhir Sistem Informasi di Universitas Riau yang fokus membangun perangkat lunak web cepat dan rapi—dari CLI developer tanpa dependency hingga aplikasi full-stack dan pipeline deep learning.",
   },
   email: "takizalongzuoya@gmail.com",
   github: "https://github.com/Takiza136",
@@ -327,12 +327,12 @@ export const TIMELINE: TimelineItem[] = [
     },
   },
   {
-    id: "unri-it",
+    id: "unri-si",
     track: "education",
     organization: "Universitas Riau",
     role: {
-      en: "Bachelor's Degree in Information Technology",
-      id: "S1 Teknik / Sistem Informasi",
+      en: "Bachelor's Degree in Information Systems",
+      id: "S1 Sistem Informasi",
     },
     period: {
       en: "2022 — Present (Final-Year Thesis)",
@@ -364,11 +364,11 @@ export const ABOUT = {
   },
   paragraphs: {
     en: [
-      "I am Taqiyuddin Dzaky, a final-year IT student based in Pekanbaru, Indonesia. Most of my recent work sits at the intersection of modern web engineering, lightweight AI developer tools, and applied machine learning for my undergraduate thesis.",
+      "I am Taqiyuddin Dzaky, a final-year Information Systems student at Universitas Riau. Most of my recent work sits at the intersection of modern web engineering, lightweight AI developer tools, and applied machine learning for my undergraduate thesis.",
       "I value straightforward architecture over unnecessary complexity—shipping focused tools like deslop-id, full-stack Laravel and Next.js applications, and practical workflow automations.",
     ],
     id: [
-      "Saya Taqiyuddin Dzaky, mahasiswa tingkat akhir bidang TI di Pekanbaru, Indonesia. Sebagian besar karya terbaru saya berada di irisan pengembangan web modern, developer tools berbasis AI, dan machine learning terapan untuk skripsi.",
+      "Saya Taqiyuddin Dzaky, mahasiswa tingkat akhir Sistem Informasi di Universitas Riau. Sebagian besar karya terbaru saya berada di irisan pengembangan web modern, developer tools berbasis AI, dan machine learning terapan untuk skripsi.",
       "Saya mengutamakan arsitektur yang lugas tanpa kerumitan berlebihan—membangun alat yang langsung terpakai seperti deslop-id, aplikasi full-stack Laravel dan Next.js, serta otomatisasi alur kerja.",
     ],
   },

@@ -217,7 +217,7 @@ export default function SkillsCanvas() {
   }, [resetKey]);
 
   return (
-    <section className="mx-auto max-w-5xl px-6 pb-16">
+    <section className="mx-auto max-w-5xl px-6 pb-16 reveal">
       <div className="mb-3 flex items-center justify-between text-[12.5px] text-neutral-400 dark:text-neutral-500">
         <span className="inline-flex items-center gap-1.5">
           <span>{t(UI_COPY.skills.hint, lang)}</span>
